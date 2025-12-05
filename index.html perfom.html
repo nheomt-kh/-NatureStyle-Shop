@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NatureStyle Shop - Green & Brown Theme Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .bg-nature-gradient {
+            background: linear-gradient(135deg, #2d5a27 0%, #8b4513 50%, #d48fa1 100%);
+        }
+
+        .bg-green-nature {
+            background-color: #2d5a27;
+        }
+
+        .bg-brown-nature {
+            background-color: #8b4513;
+        }
+
+        .bg-pink-nature {
+            background-color: #d48fa1;
+        }
+
+        .text-green-nature {
+            color: #2d5a27;
+        }
+
+        .text-brown-nature {
+            color: #8b4513;
+        }
+
+        .text-pink-nature {
+            color: #d48fa1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-item {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .search-results {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .bottom-search-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid #2d5a27;
+            padding: 10px 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-contact-form {
+            background: linear-gradient(135deg, rgba(45, 90, 39, 0.1) 0%, rgba(139, 69, 19, 0.1) 100%);
+            border-radius: 15px;
+        }
+
+        .buy-now-btn {
+            background: linear-gradient(to right, #2d5a27, #8b4513);
+            color: white;
+        }
+
+        .buy-now-btn:hover {
+            background: linear-gradient(to right, #8b4513, #2d5a27);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-green-50 to-pink-50">
+    <!-- Navigation -->
+    <nav class="bg-green-nature shadow-lg sticky top-0 z-30">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-leaf text-2xl text-white mr-2"></i>
+                    <h1 class="text-2xl font-bold text-white">Nature<span class="text-pink-nature">Style</span></h1>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-white hover:text-pink-nature font-medium">Home</a>
+                    <a href="#categories" class="text-white hover:text-pink-nature font-medium">Categories</a>
+                    <a href="#products" class="text-white hover:text-pink-nature font-medium">Products</a>
+                    <a href="#contact-admin" class="text-white hover:text-pink-nature font-medium">Contact Admin</a>
+                    <a href="#buy-now" class="text-white hover:text-pink-nature font-medium">Buy Now</a>
+                </div>
+
+                <!-- Cart Icon & User -->
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button id="cartButton" class="text-white hover:text-pink-nature focus:outline-none">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cartCount"
+                                class="absolute -top-2 -right-2 bg-pink-nature text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                    <div class="hidden md:block">
+                        <button id="userButton" class="text-white hover:text-pink-nature">
+                            <i class="fas fa-user-circle text-xl"></i>
+                        </button>
+                    </div>
+                    <button id="mobileMenuButton" class="md:hidden text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t border-green-800">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-white hover:text-pink-nature font-medium">Home</a>
+                    <a href="#categories" class="text-white hover:text-pink-nature font-medium">Categories</a>
+                    <a href="#products" class="text-white hover:text-pink-nature font-medium">Products</a>
+                    <a href="#contact-admin" class="text-white hover:text-pink-nature font-medium">Contact Admin</a>
+                    <a href="#buy-now" class="text-white hover:text-pink-nature font-medium">Buy Now</a>
+                    <button id="mobileUserButton" class="text-white hover:text-pink-nature text-left">
+                        <i class="fas fa-user-circle mr-2"></i> My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-nature-gradient text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Welcome to NatureStyle Shop</h2>
+                    <p class="text-xl mb-6">Discover eco-friendly products with our unique green, brown, and pink theme.
+                        Shop sustainably!</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products"
+                            class="bg-white text-green-nature font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300">
+                            <i class="fas fa-shopping-bag mr-2"></i> Shop Products
+                        </a>
+                        <a href="#buy-now"
+                            class="bg-pink-nature text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-pink-600 transition duration-300">
+                            <i class="fas fa-bolt mr-2"></i> Quick Buy
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Eco Shopping" class="rounded-lg shadow-2xl max-w-full h-auto border-4 border-white">
+                        <div class="absolute -bottom-4 -right-4 bg-brown-nature text-white p-4 rounded-lg shadow-lg">
+                            <p class="font-bold">Eco-Friendly Products</p>
+                            <p class="text-sm">Sustainable & Natural</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-12 bg-gradient-to-r from-green-50 to-amber-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-green-nature mb-10">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div
+                    class="category-card bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-xl text-center border-2 border-green-nature hover:border-pink-nature transition duration-300 cursor-pointer shadow-md">
+                    <i class="fas fa-laptop text-4xl text-green-nature mb-4"></i>
+                    <h3 class="text-xl font-bold text-green-nature">Electronics</h3>
+                    <p class="text-brown-nature mt-2">Eco-friendly gadgets</p>
+                </div>
+                <div
+                    class="category-card bg-gradient-to-br from-amber-100 to-amber-200 p-6 rounded-xl text-center border-2 border-amber-600 hover:border-pink-nature transition duration-300 cursor-pointer shadow-md">
+                    <i class="fas fa-tshirt text-4xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-amber-600">Fashion</h3>
+                    <p class="text-brown-nature mt-2">Sustainable clothing</p>
+                </div>
+                <div
+                    class="category-card bg-gradient-to-br from-brown-100 to-brown-200 p-6 rounded-xl text-center border-2 border-brown-nature hover:border-pink-nature transition duration-300 cursor-pointer shadow-md">
+                    <i class="fas fa-home text-4xl text-brown-nature mb-4"></i>
+                    <h3 class="text-xl font-bold text-brown-nature">Home & Garden</h3>
+                    <p class="text-green-nature mt-2">Natural home goods</p>
+                </div>
+                <div
+                    class="category-card bg-gradient-to-br from-pink-100 to-pink-200 p-6 rounded-xl text-center border-2 border-pink-nature hover:border-green-nature transition duration-300 cursor-pointer shadow-md">
+                    <i class="fas fa-dumbbell text-4xl text-pink-nature mb-4"></i>
+                    <h3 class="text-xl font-bold text-pink-nature">Sports</h3>
+                    <p class="text-brown-nature mt-2">Outdoor equipment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12 bg-gradient-to-b from-white to-green-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-green-nature mb-10">Featured Products</h2>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="filter-btn px-4 py-2 rounded-lg bg-green-nature text-white" data-category="all">
+                    <i class="fas fa-th-large mr-2"></i>All Products
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-brown-nature text-white hover:bg-brown-700"
+                    data-category="electronics">
+                    <i class="fas fa-laptop mr-2"></i>Electronics
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-brown-nature text-white hover:bg-brown-700"
+                    data-category="fashion">
+                    <i class="fas fa-tshirt mr-2"></i>Fashion
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-brown-nature text-white hover:bg-brown-700"
+                    data-category="home">
+                    <i class="fas fa-home mr-2"></i>Home & Garden
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-brown-nature text-white hover:bg-brown-700"
+                    data-category="sports">
+                    <i class="fas fa-dumbbell mr-2"></i>Sports
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Admin Section -->
+    <section id="contact-admin" class="py-12 bg-gradient-to-r from-green-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-green-nature mb-10">Contact Admin</h2>
+            <div class="max-w-2xl mx-auto admin-contact-form p-8 shadow-lg">
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label class="block text-brown-nature font-bold mb-2" for="name">Your Name</label>
+                        <input type="text" id="name"
+                            class="w-full px-4 py-3 border-2 border-green-nature rounded-lg focus:outline-none focus:border-pink-nature"
+                            placeholder="Enter your name" required>
+                    </div>
+                    <div>
+                        <label class="block text-brown-nature font-bold mb-2" for="email">Email Address</label>
+                        <input type="email" id="email"
+                            class="w-full px-4 py-3 border-2 border-green-nature rounded-lg focus:outline-none focus:border-pink-nature"
+                            placeholder="Enter your email" required>
+                    </div>
+                    <div>
+                        <label class="block text-brown-nature font-bold mb-2" for="subject">Subject</label>
+                        <select id="subject"
+                            class="w-full px-4 py-3 border-2 border-green-nature rounded-lg focus:outline-none focus:border-pink-nature"
+                            required>
+                            <option value="">Select a subject</option>
+                            <option value="order">Order Issue</option>
+                            <option value="product">Product Question</option>
+                            <option value="return">Return Request</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-brown-nature font-bold mb-2" for="message">Message</label>
+                        <textarea id="message" rows="5"
+                            class="w-full px-4 py-3 border-2 border-green-nature rounded-lg focus:outline-none focus:border-pink-nature"
+                            placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-green-nature text-white font-bold py-3 rounded-lg hover:bg-green-700 transition duration-300">
+                        <i class="fas fa-paper-plane mr-2"></i> Send Message to Admin
+                    </button>
+                </form>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-white rounded-lg shadow">
+                        <i class="fas fa-phone text-2xl text-green-nature mb-2"></i>
+                        <h4 class="font-bold text-brown-nature">Call Admin</h4>
+                        <p class="text-sm">+1 (555) 123-4567</p>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-lg shadow">
+                        <i class="fas fa-envelope text-2xl text-pink-nature mb-2"></i>
+                        <h4 class="font-bold text-brown-nature">Email Admin</h4>
+                        <p class="text-sm">admin@natureshop.com</p>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-lg shadow">
+                        <i class="fas fa-clock text-2xl text-brown-nature mb-2"></i>
+                        <h4 class="font-bold text-brown-nature">Response Time</h4>
+                        <p class="text-sm">Within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy Now Section -->
+    <section id="buy-now" class="py-12 bg-gradient-to-r from-brown-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-brown-nature mb-10">Quick Buy</h2>
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-nature mb-6">Complete Your Purchase</h3>
+                        <div id="buyNowProducts" class="space-y-4 mb-6">
+                            <!-- Buy now products will be dynamically inserted here -->
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-brown-nature">Subtotal:</span>
+                                <span id="buySubtotal" class="font-bold text-green-nature">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-bold text-brown-nature">Shipping:</span>
+                                <span id="buyShipping" class="font-bold text-green-nature">$5.99</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t pt-4">
+                                <span class="text-xl font-bold text-brown-nature">Total:</span>
+                                <span id="buyTotal" class="text-2xl font-bold text-green-nature">$5.99</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-nature mb-6">Shipping & Payment</h3>
+                        <form id="buyNowForm" class="space-y-4">
+                            <div>
+                                <label class="block text-brown-nature font-bold mb-2">Shipping Address</label>
+                                <input type="text" class="w-full px-4 py-3 border-2 border-green-nature rounded-lg"
+                                    placeholder="Enter your address" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-brown-nature font-bold mb-2">City</label>
+                                    <input type="text" class="w-full px-4 py-3 border-2 border-green-nature rounded-lg"
+                                        required>
+                                </div>
+                                <div>
+                                    <label class="block text-brown-nature font-bold mb-2">ZIP Code</label>
+                                    <input type="text" class="w-full px-4 py-3 border-2 border-green-nature rounded-lg"
+                                        required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-brown-nature font-bold mb-2">Payment Method</label>
+                                <select class="w-full px-4 py-3 border-2 border-green-nature rounded-lg">
+                                    <option>Credit/Debit Card</option>
+                                    <option>PayPal</option>
+                                    <option>Apple Pay</option>
+                                    <option>Google Pay</option>
+                                </select>
+                            </div>
+                            <button type="submit"
+                                class="w-full buy-now-btn font-bold py-3 rounded-lg transition duration-300">
+                                <i class="fas fa-lock mr-2"></i> Complete Purchase
+                            </button>
+                            <p class="text-center text-sm text-gray-600 mt-4">
+                                <i class="fas fa-shield-alt text-green-nature mr-2"></i>
+                                Your payment is secure and encrypted
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar"
+        class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-40">
+        <div class="flex flex-col h-full">
+            <!-- Cart Header -->
+            <div class="flex justify-between items-center p-6 border-b bg-green-nature text-white">
+                <h3 class="text-2xl font-bold">
+                    <i class="fas fa-shopping-cart mr-2"></i>Your Cart
+                </h3>
+                <button id="closeCart" class="text-white hover:text-pink-nature text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cartItems" class="flex-grow overflow-y-auto p-6">
+                <!-- Cart items will be dynamically inserted here -->
+                <div id="emptyCartMessage" class="text-center py-10">
+                    <i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500 text-lg">Your cart is empty</p>
+                    <p class="text-gray-400">Add some products to get started</p>
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="border-t p-6 bg-green-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-bold text-brown-nature">Total:</span>
+                    <span id="cartTotal" class="text-2xl font-bold text-green-nature">$0.00</span>
+                </div>
+                <button id="checkoutButton"
+                    class="w-full bg-green-nature text-white font-bold py-3 rounded-lg hover:bg-green-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled>
+                    <i class="fas fa-credit-card mr-2"></i> Proceed to Checkout
+                </button>
+                <button id="clearCartButton"
+                    class="w-full mt-3 bg-brown-nature text-white font-bold py-3 rounded-lg hover:bg-brown-700 transition duration-300">
+                    <i class="fas fa-trash-alt mr-2"></i> Clear Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for Cart -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden"></div>
+
+    <!-- Bottom Search Bar -->
+    <div class="bottom-search-container">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center">
+                <div class="relative flex-grow">
+                    <input type="text" id="bottomSearchInput"
+                        placeholder="Search products by name, category, or description..."
+                        class="w-full px-6 py-3 pr-12 border-2 border-green-nature rounded-full focus:outline-none focus:border-pink-nature bg-white">
+                    <button id="bottomSearchButton"
+                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-nature hover:text-pink-nature">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+
+                    <!-- Search Results Dropdown -->
+                    <div id="searchResults"
+                        class="absolute bottom-full mb-2 w-full bg-white rounded-lg shadow-xl border border-gray-200 hidden search-results">
+                        <!-- Search results will be dynamically inserted here -->
+                    </div>
+                </div>
+                <button id="quickBuyButton"
+                    class="ml-4 bg-pink-nature text-white px-6 py-3 rounded-full font-bold hover:bg-pink-600 transition duration-300">
+                    <i class="fas fa-bolt mr-2"></i> Quick Buy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 bg-green-nature text-white px-6 py-3 rounded-lg shadow-lg z-50 hidden">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-3"></i>
+            <span id="toastMessage">Product added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brown-nature text-white py-10 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-leaf text-2xl text-pink-nature mr-2"></i>
+                        <h2 class="text-2xl font-bold">Nature<span class="text-pink-nature">Style</span></h2>
+                    </div>
+                    <p class="text-gray-300">Eco-friendly shopping with a green, brown, and pink theme. Sustainable
+                        products for a better world.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-pink-nature">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="#categories" class="text-gray-300 hover:text-white">Categories</a></li>
+                        <li><a href="#products" class="text-gray-300 hover:text-white">Products</a></li>
+                        <li><a href="#contact-admin" class="text-gray-300 hover:text-white">Contact Admin</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-pink-nature">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Track Order</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-pink-nature">Contact Admin</h3>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-envelope mr-2"></i> admin@natureshop.com</p>
+                    <p class="text-gray-300"><i class="fas fa-clock mr-2"></i> Mon-Fri: 9AM-6PM</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-white hover:text-pink-nature"><i
+                                class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-white hover:text-pink-nature"><i
+                                class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-white hover:text-pink-nature"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-brown-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 NatureStyle Shop. All rights reserved. | Designed with Green, Brown & Pink Theme</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Eco-Friendly Wireless Headphones",
+                price: 89.99,
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "High-quality wireless headphones with noise cancellation, made from recycled materials",
+                tags: ["electronics", "audio", "wireless", "eco-friendly"]
+            },
+            {
+                id: 2,
+                name: "Sustainable Smart Watch",
+                price: 249.99,
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Feature-rich smartwatch with health monitoring, made with sustainable materials",
+                tags: ["electronics", "wearable", "smart", "health"]
+            },
+            {
+                id: 3,
+                name: "Organic Cotton T-Shirt",
+                price: 39.99,
+                category: "fashion",
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Comfortable organic cotton shirt for everyday wear, sustainably produced",
+                tags: ["fashion", "clothing", "cotton", "organic"]
+            },
+            {
+                id: 4,
+                name: "Recycled Leather Handbag",
+                price: 79.99,
+                category: "fashion",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Stylish handbag made from recycled leather with multiple compartments",
+                tags: ["fashion", "bag", "leather", "recycled"]
+            },
+            {
+                id: 5,
+                name: "Energy Efficient Coffee Maker",
+                price: 129.99,
+                category: "home",
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Programmable coffee maker with thermal carafe, energy star certified",
+                tags: ["home", "appliance", "kitchen", "eco"]
+            },
+            {
+                id: 6,
+                name: "Bamboo Desk Lamp",
+                price: 34.99,
+                category: "home",
+                image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Adjustable LED desk lamp made from sustainable bamboo",
+                tags: ["home", "lighting", "bamboo", "led"]
+            },
+            {
+                id: 7,
+                name: "Solar Bluetooth Speaker",
+                price: 59.99,
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Portable Bluetooth speaker with solar charging capability",
+                tags: ["electronics", "audio", "solar", "portable"]
+            },
+            {
+                id: 8,
+                name: "Natural Rubber Yoga Mat",
+                price: 29.99,
+                category: "sports",
+                image: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Non-slip yoga mat made from natural rubber with carrying strap",
+                tags: ["sports", "fitness", "yoga", "rubber"]
+            },
+            {
+                id: 9,
+                name: "Hiking Backpack",
+                price: 89.99,
+                category: "sports",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Waterproof hiking backpack made from recycled materials",
+                tags: ["sports", "outdoor", "hiking", "backpack"]
+            },
+            {
+                id: 10,
+                name: "Indoor Herb Garden Kit",
+                price: 45.99,
+                category: "home",
+                image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Complete indoor herb garden kit with organic seeds",
+                tags: ["home", "garden", "herbs", "organic"]
+            }
+        ];
+
+        // Cart state
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // DOM Elements
+        const productsContainer = document.getElementById('productsContainer');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartButton = document.getElementById('cartButton');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const checkoutButton = document.getElementById('checkoutButton');
+        const clearCartButton = document.getElementById('clearCartButton');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bottomSearchInput = document.getElementById('bottomSearchInput');
+        const bottomSearchButton = document.getElementById('bottomSearchButton');
+        const searchResults = document.getElementById('searchResults');
+        const contactForm = document.getElementById('contactForm');
+        const buyNowForm = document.getElementById('buyNowForm');
+        const buyNowProducts = document.getElementById('buyNowProducts');
+        const buySubtotal = document.getElementById('buySubtotal');
+        const buyShipping = document.getElementById('buyShipping');
+        const buyTotal = document.getElementById('buyTotal');
+        const quickBuyButton = document.getElementById('quickBuyButton');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function () {
+            renderProducts(products);
+            updateCart();
+            renderBuyNowProducts();
+
+            // Event Listeners
+            cartButton.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+            checkoutButton.addEventListener('click', checkout);
+            clearCartButton.addEventListener('click', clearCart);
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+            bottomSearchInput.addEventListener('input', handleSearch);
+            bottomSearchButton.addEventListener('click', performSearch);
+            quickBuyButton.addEventListener('click', scrollToBuyNow);
+
+            // Contact form submission
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                submitContactForm();
+            });
+
+            // Buy now form submission
+            buyNowForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                processBuyNow();
+            });
+
+            // Filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-green-nature');
+                        btn.classList.add('bg-brown-nature');
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.remove('bg-brown-nature');
+                    this.classList.add('bg-green-nature');
+
+                    // Filter products
+                    const category = this.getAttribute('data-category');
+                    filterProducts(category);
+                });
+            });
+
+            // Close cart when pressing Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    if (!cartSidebar.classList.contains('translate-x-full')) {
+                        toggleCart();
+                    }
+                    if (!searchResults.classList.contains('hidden')) {
+                        searchResults.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Close search results when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!bottomSearchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+
+            // Initialize quick buy section
+            updateBuyNowTotal();
+        });
+
+        // Render products
+        function renderProducts(productsArray) {
+            productsContainer.innerHTML = '';
+
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-xl shadow-lg overflow-hidden border border-green-100';
+                productCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 ${getCategoryColor(product.category)} text-white text-xs font-bold px-3 py-1 rounded-full">
+                            ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-green-nature mb-2">${product.name}</h3>
+                        <p class="text-brown-nature mb-4">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-nature">$${product.price.toFixed(2)}</span>
+                            <div class="flex space-x-2">
+                                <button class="add-to-cart-btn bg-green-nature text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300" data-id="${product.id}">
+                                    <i class="fas fa-cart-plus mr-2"></i> Add
+                                </button>
+                                <button class="buy-now-item bg-pink-nature text-white font-bold py-2 px-4 rounded-lg hover:bg-pink-600 transition duration-300" data-id="${product.id}">
+                                    <i class="fas fa-bolt mr-2"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                productsContainer.appendChild(productCard);
+            });
+
+            // Add event listeners to Add to Cart buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+
+            // Add event listeners to Buy Now buttons
+            document.querySelectorAll('.buy-now-item').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                    scrollToBuyNow();
+                });
+            });
+        }
+
+        // Get category color class
+        function getCategoryColor(category) {
+            switch (category) {
+                case 'electronics': return 'bg-green-nature';
+                case 'fashion': return 'bg-amber-600';
+                case 'home': return 'bg-brown-nature';
+                case 'sports': return 'bg-pink-nature';
+                default: return 'bg-gray-600';
+            }
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filteredProducts = products.filter(product => product.category === category);
+                renderProducts(filteredProducts);
+            }
+        }
+
+        // Handle search input
+        function handleSearch() {
+            const searchTerm = bottomSearchInput.value.toLowerCase().trim();
+
+            if (searchTerm.length === 0) {
+                searchResults.classList.add('hidden');
+                return;
+            }
+
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                product.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+
+            displaySearchResults(filteredProducts, searchTerm);
+        }
+
+        // Perform search
+        function performSearch() {
+            const searchTerm = bottomSearchInput.value.toLowerCase().trim();
+
+            if (searchTerm.length === 0) {
+                showToast('Please enter a search term');
+                return;
+            }
+
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                product.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+
+            if (filteredProducts.length === 0) {
+                showToast('No products found for: ' + searchTerm);
+                searchResults.classList.add('hidden');
+            } else {
+                renderProducts(filteredProducts);
+                showToast(`Found ${filteredProducts.length} products for: ${searchTerm}`);
+                searchResults.classList.add('hidden');
+                bottomSearchInput.value = '';
+
+                // Scroll to products section
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Display search results in dropdown
+        function displaySearchResults(filteredProducts, searchTerm) {
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="p-4 text-center text-gray-500">
+                        No products found for "${searchTerm}"
+                    </div>
+                `;
+                searchResults.classList.remove('hidden');
+                return;
+            }
+
+            let resultsHTML = '';
+
+            filteredProducts.slice(0, 5).forEach(product => {
+                resultsHTML += `
+                    <div class="p-3 border-b border-gray-100 hover:bg-green-50 cursor-pointer search-result-item" data-id="${product.id}">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded">
+                            <div class="ml-3">
+                                <h4 class="font-bold text-green-nature">${product.name}</h4>
+                                <p class="text-sm text-brown-nature">$${product.price.toFixed(2)} • ${product.category}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (filteredProducts.length > 5) {
+                resultsHTML += `
+                    <div class="p-3 text-center text-green-nature font-bold">
+                        ${filteredProducts.length - 5} more results...
+                    </div>
+                `;
+            }
+
+            searchResults.innerHTML = resultsHTML;
+            searchResults.classList.remove('hidden');
+
+            // Add event listeners to search result items
+            document.querySelectorAll('.search-result-item').forEach(item => {
+                item.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = products.find(p => p.id === productId);
+                    if (product) {
+                        addToCart(productId);
+                        searchResults.classList.add('hidden');
+                        bottomSearchInput.value = '';
+                        showToast(`${product.name} added to cart!`);
+                    }
+                });
+            });
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+
+            // Check if product is already in cart
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            // Update cart in localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart UI
+            updateCart();
+            renderBuyNowProducts();
+
+            // Show success toast
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            // Update cart items
+            renderCartItems();
+
+            // Update cart total
+            const totalPrice = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            // Enable/disable checkout button
+            checkoutButton.disabled = cart.length === 0;
+
+            // Show/hide empty cart message
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+            }
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMessage);
+                emptyCartMessage.classList.remove('hidden');
+                return;
+            }
+
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item flex items-center mb-6 pb-6 border-b border-green-100';
+                cartItem.innerHTML = `
+                    <div class="flex-shrink-0 w-20 h-20">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="ml-4 flex-grow">
+                        <h4 class="font-bold text-green-nature">${item.name}</h4>
+                        <p class="text-pink-nature font-bold">$${item.price.toFixed(2)}</p>
+                        <div class="flex items-center mt-2">
+                            <button class="decrease-quantity text-brown-nature hover:text-green-nature" data-id="${item.id}">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            <span class="quantity mx-3 font-bold text-brown-nature">${item.quantity}</span>
+                            <button class="increase-quantity text-brown-nature hover:text-green-nature" data-id="${item.id}">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                            <button class="remove-item ml-auto text-red-500 hover:text-red-700" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                cartItemsContainer.appendChild(cartItem);
+            });
+
+            // Add event listeners to cart item buttons
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, 1);
+                });
+            });
+
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, -1);
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Render buy now products
+        function renderBuyNowProducts() {
+            buyNowProducts.innerHTML = '';
+
+            if (cart.length === 0) {
+                buyNowProducts.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-shopping-cart text-4xl mb-3"></i>
+                        <p>Your cart is empty. Add products to proceed with purchase.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cart.forEach(item => {
+                const buyItem = document.createElement('div');
+                buyItem.className = 'flex items-center justify-between p-4 bg-green-50 rounded-lg';
+                buyItem.innerHTML = `
+                    <div class="flex items-center">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                        <div class="ml-4">
+                            <h4 class="font-bold text-green-nature">${item.name}</h4>
+                            <p class="text-sm text-brown-nature">Quantity: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-pink-nature">$${(item.price * item.quantity).toFixed(2)}</p>
+                        <p class="text-sm text-gray-600">$${item.price.toFixed(2)} each</p>
+                    </div>
+                `;
+
+                buyNowProducts.appendChild(buyItem);
+            });
+
+            updateBuyNowTotal();
+        }
+
+        // Update buy now total
+        function updateBuyNowTotal() {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = cart.length > 0 ? 5.99 : 0;
+            const total = subtotal + shipping;
+
+            buySubtotal.textContent = `$${subtotal.toFixed(2)}`;
+            buyShipping.textContent = cart.length > 0 ? `$${shipping.toFixed(2)}` : '$0.00';
+            buyTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Update item quantity
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+
+                // Remove item if quantity is 0 or less
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+
+                // Update cart in localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                // Update cart UI
+                updateCart();
+                renderBuyNowProducts();
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+
+            // Update cart in localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart UI
+            updateCart();
+            renderBuyNowProducts();
+
+            // Show notification
+            showToast('Item removed from cart');
+        }
+
+        // Toggle cart sidebar
+        function toggleCart() {
+            if (cartSidebar.classList.contains('translate-x-full')) {
+                cartSidebar.classList.remove('translate-x-full');
+                cartOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                cartOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Scroll to buy now section
+        function scrollToBuyNow() {
+            document.getElementById('buy-now').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (cart.length === 0) return;
+
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCart();
+                renderBuyNowProducts();
+                showToast('Cart cleared');
+            }
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) return;
+
+            scrollToBuyNow();
+            showToast('Proceed to complete your purchase below');
+        }
+
+        // Process buy now
+        function processBuyNow() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty. Add products first.');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 5.99;
+
+            // In a real application, this would process payment
+            alert(`Thank you for your purchase!\n\nOrder Total: $${total.toFixed(2)}\n\nYour order has been placed successfully. The admin will contact you shortly for confirmation.\n\nThis is a demo store. No actual purchase will be made.`);
+
+            // Clear cart after purchase
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            renderBuyNowProducts();
+
+            showToast('Purchase completed successfully! Admin will contact you.');
+        }
+
+        // Submit contact form
+        function submitContactForm() {
+            const name = document.getElementById('name').value;
+            const subject = document.getElementById('subject').value;
+
+            // In a real application, this would send data to a server
+            alert(`Thank you ${name}!\n\nYour message has been sent to the admin. They will contact you regarding your "${subject}" inquiry within 24 hours.`);
+
+            // Reset form
+            contactForm.reset();
+
+            showToast('Message sent to admin successfully!');
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
